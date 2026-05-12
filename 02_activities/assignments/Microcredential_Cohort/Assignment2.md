@@ -56,7 +56,9 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+Type 1: CUSTOMER_ADDRESS table overwrites previous addresses for the same customer. If a customer's address changes, use an UPDATE statement to change the address in the row corresponding to that customer. There is no way to access historical records.
+
+Type 2: CUSTOMER_ADDRESSES table preserves all addresses by creating a new record for each change. For example, customer 1 could have many rows with different addresses if they move frequently. This requires some extra columns (i.e. is_current, effective_date, end_date) to track the history and to keep track of which address is currently in use. There is also a key that serves as a unique ID for each row.
 ```
 
 ***
